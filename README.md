@@ -3,8 +3,8 @@
 A structured, git-committed workspace for Claude Code that separates what
 Claude knows, how Claude behaves, and where a workflow is right now.
 
-Built by [Yuri Vonchitzki](https://futurebrief.com). Used across
-[Ninjabot](https://ninjabot.cz) client builds.
+Built by [Yuri Vonchitzki](https://futurebrief.ai). Used across
+[Ninjabot](https://ninjabot.app) client builds.
 
 ---
 
@@ -138,7 +138,7 @@ When you clone this template, start here (in order):
 This structure is one implementation layer of the CALMER framework —
 a deliberate, sustainable approach to AI adoption for SMB operators.
 
-More at [futurebrief.com](https://futurebrief.com).
+More at [futurebrief.ai](https://futurebrief.ai).
 
 ---
 
