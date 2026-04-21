@@ -1,0 +1,13 @@
+# Claude Code — personal and runtime files
+.claude/settings.local.json
+.claude/memory/
+CLAUDE.local.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
