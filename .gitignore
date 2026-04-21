@@ -1,7 +1,14 @@
 # Claude Code — personal and runtime files
-.claude/settings.local.json
-.claude/memory/
-CLAUDE.local.md
+#
+# When you fill these files in with real personal content, add them
+# back to YOUR project's .gitignore:
+#
+#   CLAUDE.local.md
+#   .claude/settings.local.json
+#   .claude/memory/*
+#
+.claude/memory/*
+!.claude/memory/.gitkeep
 
 # OS
 .DS_Store

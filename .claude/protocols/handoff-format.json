@@ -1,0 +1,48 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AgentHandoffProtocol",
+  "description": "Standard envelope for passing work between agents. Wraps the task payload with protocol metadata and an optional state snapshot.",
+  "type": "object",
+  "required": ["protocol_version", "handoff"],
+  "properties": {
+    "protocol_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "Protocol version — increment when the envelope shape changes"
+    },
+    "handoff": {
+      "description": "The task payload. Must conform to schemas/task-handoff.json",
+      "type": "object",
+      "required": ["task_id", "from_agent", "to_agent", "status", "payload"],
+      "properties": {
+        "task_id": { "type": "string" },
+        "from_agent": { "type": "string" },
+        "to_agent": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "in_progress", "complete", "failed"]
+        },
+        "payload": { "type": "object" },
+        "notes": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      }
+    },
+    "context": {
+      "type": "object",
+      "description": "Snapshot of relevant pipeline state from memory/state.json. Include only what the receiving agent needs.",
+      "properties": {
+        "workflow_step": {
+          "type": "string",
+          "description": "Current step name in the pipeline"
+        },
+        "completed_steps": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Steps already completed in this pipeline run"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

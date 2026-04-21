@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TaskHandoff",
+  "description": "Payload passed between agents when handing off a task. See protocols/input-output-spec.md for the full contract.",
+  "type": "object",
+  "required": ["task_id", "from_agent", "to_agent", "status", "payload"],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "description": "Unique identifier for this task instance"
+    },
+    "from_agent": {
+      "type": "string",
+      "description": "Name of the agent handing off the task"
+    },
+    "to_agent": {
+      "type": "string",
+      "description": "Name of the agent receiving the task"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "complete", "failed"],
+      "description": "Current status of the task at time of handoff"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Task-specific data. Must be self-contained — receiving agent must not need prior conversation history to act on it."
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional context, warnings, or failure reason for the receiving agent"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of the handoff"
+    }
+  },
+  "additionalProperties": false
+}
