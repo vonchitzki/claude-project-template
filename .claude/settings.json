@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Read(*)",
+      "Write(.claude/memory/*)"
+    ],
+    "deny": [
+      "Bash(rm:-rf*)",
+      "Write(.env*)",
+      "Write(secrets/*)"
+    ]
+  }
+}
