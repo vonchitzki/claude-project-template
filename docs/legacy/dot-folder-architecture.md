@@ -345,6 +345,5 @@ CLAUDE.local.md
 
 ---
 
-*Built by [Yuri Vonchitzki](https://futurebrief.com) — used across
-Ninjabot client builds. Part of the CALMER framework for calm,
-deliberate AI adoption.*
+*Built by [Yuri Vonchitzki](https://vonchitzki.com), who uses it in his
+businesses and for his clients.*

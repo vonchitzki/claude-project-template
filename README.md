@@ -103,7 +103,7 @@ You fill the title, description, owner and type; the tools fill the rest. `pytho
 
 ## Credits
 
-TODO(Yuri): credits and links.
+Built by [Yuri Vonchitzki](https://vonchitzki.com), who uses it in his businesses and for his clients.
 
 The previous version of this template (a `.claude/` folder layout for code projects) is preserved under the git tag `v1-dot-claude`; see [docs/legacy/](docs/legacy/).
 
