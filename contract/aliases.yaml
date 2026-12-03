@@ -1,0 +1,60 @@
+# Values accepted on read and normalised to the stored (English) value by `validate.py --fix`.
+#
+# OPEN DECISION: stored values are English. To store another vocabulary instead,
+# swap keys and values here, rename the keys in types.yaml / statuses.yaml /
+# access.yaml and the preset files, and update the tests. No script changes:
+# every enum lives only in these YAML files.
+contract_version: "1.0"
+
+types:
+  postup: procedure
+  reference: reference   # same word in both languages
+  rozhodnuti: decision
+  rozcestnik: index
+  zaznam: log
+  projekt: project
+  otazka: question
+  namitka: objection
+  pripad: case
+  styl: style
+  strategie: strategy
+
+statuses:
+  navrh: draft
+  v_revizi: in_review
+  platne: valid
+  archiv: archived
+  live: valid
+  superseded: archived
+
+access:
+  zakaznik: public
+  verejne: public
+  tym: team
+  vedeni: management     # custom group: valid only where kb.yaml declares it
+  jednatele: partners    # custom group: valid only where kb.yaml declares it
+  soukrome: private
+
+folders:
+  00_inbox: _inbox
+  99_archive: _archive
+  99_archiv: _archive
+  PRUVODCE.md: GUIDE.md
+
+# Answer card labels (question, objection) per content language. The parser maps
+# them to the fields question, objection, phrasings, answer, handoff, related.
+card_labels:
+  en:
+    question: Question
+    objection: Objection
+    phrasings: How people ask
+    answer: Answer
+    handoff: Don't use when / hand over
+    related: Related
+  cs:
+    question: Otázka
+    objection: Námitka
+    phrasings: Jak se lidé ptají
+    answer: Odpověď
+    handoff: Nepoužívat když / předat
+    related: Související

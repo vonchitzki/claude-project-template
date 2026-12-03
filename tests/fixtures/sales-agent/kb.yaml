@@ -1,0 +1,22 @@
+contract_version: "1.0"
+workspace: test-co
+name: Test Co
+preset: sales-agent
+language: en
+narrowest_access: team
+maintainer: test-maint
+data: true
+policy: {drafts_in_collections: false, require_review_by: true, review_interval_days: 90}
+groups:
+  public: {label: Customers}
+  team: {label: Team}
+owners:
+  - {email: ana@example.com, name: Ana, github: test-ana}
+  - {email: ben@example.com, name: Ben, github: test-ben}
+  - {email: nohandle@example.com, name: No Handle, github: test-nohandle}
+collections:
+  - {key: products, path: products, name: Products, description: Products, owner: ben@example.com, access: [public, team]}
+  - {key: sales, path: sales, name: Sales, description: Cards, owner: ben@example.com, access: [public, team]}
+  - {key: internal, path: internal, name: Internal, description: Team only, owner: ana@example.com, access: [team], review_interval_days: 365}
+optional_collections:
+  - {key: intro, path: intro, name: Intro, description: Intro, access: [team]}

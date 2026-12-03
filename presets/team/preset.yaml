@@ -1,0 +1,47 @@
+# Preset: a company's internal knowledge: onboarding, procedures, decisions.
+preset: team
+label: Team handbook
+summary: "A company's internal knowledge: onboarding, procedures, decisions"
+contract_version: "1.0"
+
+narrowest_access: team          # set to management when you create a management-only collection
+data: true
+policy:
+  drafts_in_collections: false
+  require_review_by: true
+  review_interval_days: 180
+groups:
+  public: {label: Public}
+  team: {label: Team}
+  management: {label: Management, narrower_than: team}
+
+collections:
+  - key: intro
+    path: intro
+    name: Intro
+    description: "Onboarding, glossary, who's who. Start here."
+    access: [team]
+
+optional_collections:
+  - {key: strategy, path: strategy, name: Strategy, description: "Goals, positioning and the decisions behind them.", access: [management]}
+  - {key: growth, path: growth, name: Growth, description: "Marketing, sales and partnerships.", access: [team]}
+  - {key: product, path: product, name: Product, description: "What we make, specs and roadmap.", access: [team]}
+  - {key: delivery, path: delivery, name: Delivery, description: "How work is delivered and supported.", access: [team]}
+  - {key: people, path: people, name: People, description: "Roles, hiring, policies.", access: [management]}
+  - {key: finance, path: finance, name: Finance, description: "Invoicing, budgets, suppliers.", access: [management]}
+  - {key: it, path: it, name: IT, description: "Accounts, tools, security basics.", access: [team]}
+
+types: {}
+fields: {}
+
+first_docs:
+  - "intro: what the company does, in one page (reference)"
+  - "intro: who is who and what to ask whom (reference)"
+  - "intro: glossary of the 10 words newcomers get wrong (reference)"
+  - "intro: first-week onboarding (procedure)"
+  - "it: accounts a new person needs and who grants them (procedure)"
+  - "delivery: how a typical job runs from start to finish (procedure)"
+  - "growth: how we find customers (reference)"
+  - "strategy: the three decisions that shape this year (decision)"
+  - "people: how we hire (procedure)"
+  - "finance: how to submit an expense (procedure)"

@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/vonchitzki/claude-project-template/contract/core.schema.json",
+  "title": "Knowledge base document frontmatter (core)",
+  "description": "Core fields of every document in a collection or an _archive/ folder. Allowed values for type, status and access live in types.yaml, statuses.yaml, access.yaml and the active preset (never duplicated here). review_by is required when kb.yaml policy.require_review_by is true. Presets may add fields.",
+  "x-contract-version": "1.0",
+  "type": "object",
+  "required": ["id", "collection", "type", "title", "description", "owner", "status", "valid_from", "access", "language"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^kb_[0-9a-f]{6,12}$",
+      "description": "Stable id, set once by new_doc.py or validate.py --fix. Never changes on rename or move. Referenced across knowledge bases as kb://<workspace>/<id>."
+    },
+    "collection": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "description": "A collection key from kb.yaml (not necessarily the folder name)."
+    },
+    "type": {"type": "string", "$comment": "core: contract/types.yaml; preset types: presets/<preset>/preset.yaml"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 120},
+    "description": {"type": "string", "minLength": 1, "maxLength": 120, "description": "One line saying what the doc answers."},
+    "owner": {"type": "string", "pattern": "^[^@\\s]+@[^@\\s]+$", "description": "Email of one named person listed in kb.yaml owners. Never a team."},
+    "status": {"type": "string", "$comment": "contract/statuses.yaml"},
+    "valid_from": {"type": "string", "format": "date"},
+    "review_by": {"type": ["string", "null"], "format": "date", "description": "After this date the owner gets a review issue. The doc stays valid."},
+    "access": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "$comment": "contract/access.yaml core groups or kb.yaml custom groups"},
+      "description": "Defaults from the collection. A doc may only narrow it."
+    },
+    "language": {"type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$"},
+    "valid_until": {"type": ["string", "null"], "format": "date", "description": "Only for things that really expire."},
+    "source": {"type": ["string", "null"], "description": "Where a draft came from, e.g. _inbox/call-2026-11-28.md"}
+  }
+}

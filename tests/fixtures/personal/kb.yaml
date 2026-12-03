@@ -1,0 +1,22 @@
+contract_version: "1.0"
+workspace: sam-notes
+name: Sam's notes (fictional)
+preset: personal
+language: en
+narrowest_access: private
+maintainer: sam-example
+data: false
+policy: {drafts_in_collections: true, require_review_by: false, review_interval_days: 365}
+groups:
+  public: {label: Public}
+  team: {label: Collaborators}
+  private: {label: Me}
+owners:
+  - {email: sam@example.com, name: Sam Example, github: sam-example}
+collections:
+  - {key: life, path: 20_Life, name: Life, description: Areas of life, owner: sam@example.com, access: [private]}
+  - {key: ventures, path: ventures, name: Ventures, description: One folder per venture, owner: sam@example.com, access: [private]}
+  - {key: library, path: library, name: Library, description: Other people's thinking, owner: sam@example.com, access: [private]}
+  - {key: journal, path: journal, name: Journal, description: Daily logs, owner: sam@example.com, access: [private]}
+  - {key: meetings, path: meetings, name: Meetings, description: Distilled meeting notes, owner: sam@example.com, access: [private]}
+optional_collections: []

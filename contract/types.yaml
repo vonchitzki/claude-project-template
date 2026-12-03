@@ -1,0 +1,43 @@
+# Core document types. The single source of truth for core type values and chunk rules.
+# Presets add their own types in presets/<name>/preset.yaml; they never rename or remove these.
+#
+# chunk modes (read by scripts/export.py):
+#   h2           one chunk per H2 section (a preamble before the first H2 becomes "Overview")
+#   whole_or_h2  the whole doc when under whole_max_tokens, else one chunk per H2
+#   card         one H2 card = one chunk, never split or merged
+#   style        one chunk per H2, written to style.jsonl (few-shot only, never facts)
+#   index        generated maps are not chunked; hand-written index docs chunk like h2
+# split_at: h3   an H2 section above target_tokens[1] is split at H3
+# excluded_groups: left out of exports for these groups unless --include-decisions
+# fields: extra frontmatter fields for this type; `values` lists the allowed values
+contract_version: "1.0"
+
+types:
+  procedure:
+    use: Numbered steps someone follows
+    chunk: h2
+  reference:
+    use: Facts and explanations to look up
+    chunk: h2
+    target_tokens: [200, 500]
+    split_at: h3
+  decision:
+    use: Why something is done this way
+    chunk: h2
+    excluded_groups: [public]
+  index:
+    use: "A folder's map: generated _index.md, or a hand-written main note (generated: false)"
+    chunk: index
+    fields:
+      generated: {kind: bool}
+  log:
+    use: "Dated entries: meeting notes, journal, changelog"
+    chunk: whole_or_h2
+    whole_max_tokens: 600
+  project:
+    use: A piece of work with an outcome
+    chunk: whole_or_h2
+    whole_max_tokens: 600
+    fields:
+      stage: {values: [proposed, active, parked, done, dropped]}
+      next: {kind: string}

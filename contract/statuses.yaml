@@ -1,0 +1,33 @@
+# Document statuses. The single source of truth for status values. There are exactly four.
+# "parked" is a `stage` of a project or venture, not a document status.
+#
+# allowed_in: where a doc with this status may live on main
+#   inbox       _inbox/ at the root (never indexed or exported)
+#   collection  a collection folder declared in kb.yaml
+#   archive     an _archive/ folder inside a collection
+# draft in a collection is allowed only when kb.yaml policy.drafts_in_collections is true.
+contract_version: "1.0"
+
+statuses:
+  draft:
+    use: Anything an agent writes starts here. Waits in _inbox/ or on a PR branch until a person approves it.
+    allowed_in: [inbox, collection]
+    collection_requires_policy: drafts_in_collections
+  in_review:
+    use: Approved for the team, still being checked. Never read for public answers.
+    allowed_in: [collection]
+  valid:
+    use: True and current. The only status public-facing agents read.
+    allowed_in: [collection]
+  archived:
+    use: Retired. Lives only in an _archive/ folder; git history keeps every version.
+    allowed_in: [archive]
+
+# Statuses an agent may use when answering, per group. Anything not valid is labelled.
+readable_by:
+  public: [valid]
+  default: [valid, in_review, draft]
+# Statuses export.py includes per group unless --status says otherwise.
+exported_for:
+  public: [valid]
+  default: [valid, in_review]

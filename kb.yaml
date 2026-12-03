@@ -1,0 +1,72 @@
+# Knowledge base settings. Every script in scripts/ reads this file.
+# The example below is FICTIONAL (preset sales-agent). Run the kb-setup skill to replace it.
+# Collections are listed in display order; `key` is stored in frontmatter and never
+# changes, `path` is the folder name (it may differ, e.g. to keep an existing vault's folders).
+
+contract_version: "1.0"
+workspace: brightwater
+name: Brightwater Heat Pumps Ltd. (fictional)
+preset: sales-agent
+language: en
+narrowest_access: team          # the most restricted group this repo may hold
+maintainer: brightwater-alex    # GitHub handle; default code owner for everything not owned below
+data: true                      # data/*.csv holds exact facts
+policy:
+  drafts_in_collections: false
+  require_review_by: true
+  review_interval_days: 90
+groups:
+  public: {label: Customers}
+  team: {label: Team}
+
+owners:
+  - {email: alex@example.com, name: Alex Moore, role: Managing director (fictional), github: brightwater-alex}
+  - {email: jana@example.com, name: Jana Rivers, role: Head of sales (fictional), github: brightwater-jana}
+  - {email: tom@example.com, name: Tom Hale, role: Installation lead (fictional), github: brightwater-tom}
+
+collections:
+  - key: company
+    path: company
+    name: Company
+    description: "Who we are, why us, certifications, references without numbers. Not here: prices (data/), internal notes (internal)."
+    owner: alex@example.com
+    access: [public, team]
+    review_interval_days: 180
+  - key: products
+    path: products
+    name: Products
+    description: "One doc per product or service: what it is and is not, and for whom. Never prices: they live in data/prices.csv."
+    owner: jana@example.com
+    access: [public, team]
+  - key: sales
+    path: sales
+    name: Sales
+    description: "Answer cards (questions, objections), case studies and example conversations."
+    owner: jana@example.com
+    access: [public, team]
+    subfolders: [questions, objections, cases, style]
+  - key: delivery
+    path: delivery
+    name: Delivery
+    description: "What happens after the first meeting: steps, delivery, payment, support."
+    owner: tom@example.com
+    access: [public, team]
+  - key: terms
+    path: terms
+    name: Terms
+    description: "Warranties, complaints, subsidy and contract terms."
+    owner: jana@example.com
+    access: [public, team]
+  - key: internal
+    path: internal
+    name: Internal
+    description: "Margins, do-not-sell rules, internal know-how. Never visible to public."
+    owner: alex@example.com
+    access: [team]
+
+optional_collections:
+  - key: intro
+    path: intro
+    name: Intro
+    description: "Onboarding, glossary, who's who for new team members."
+    access: [team]
