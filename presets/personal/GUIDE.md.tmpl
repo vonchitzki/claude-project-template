@@ -1,0 +1,21 @@
+# Guide
+
+**{{name}}** · preset `{{preset}}`. {{summary}}.
+
+This knowledge base is what people and AI agents both read. `main` is the only valid version.
+
+## What is here
+
+{{collections}}
+
+Exact facts (when enabled) live in `data/`. `INDEX.md` lists every valid doc (generated).
+
+## How to ask
+
+- **People:** ask Claude ("run kb-ask: ...") or open `INDEX.md`.
+- **Agents:** follow `AGENTS.md`. Exact numbers only from `data/`. Public answers use only `valid` docs.
+- **No answer?** Open a "Missing answer" issue with the exact question.
+
+## How to change something
+
+Edit the doc in a pull request; its owner reviews it. Drop raw material into `_inbox/` and ask Claude to run `kb-intake`.

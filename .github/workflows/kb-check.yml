@@ -1,0 +1,42 @@
+name: kb-check
+
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # validate.py compares ids with the base to catch changed ids
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install pyyaml pytest
+
+      - name: Validate
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then base="origin/$BASE_REF"; else base="HEAD^"; fi
+          git rev-parse --verify --quiet "$base^{commit}" >/dev/null || base=none
+          status=0
+          python scripts/validate.py --json --base "$base" > validate.json || status=$?
+          jq -r '.findings[] | "::\(if .level == "error" then "error" else "warning" end) file=\(.path),line=\(if .line > 0 then .line else 1 end),title=\(.code)::\(.message)"' validate.json
+          jq -r '"\(.errors) error(s), \(.warnings) warning(s)"' validate.json
+          exit "$status"
+
+      - name: Generated files up to date
+        run: python scripts/build_index.py --check
+
+      - name: Tests
+        run: python -m pytest -q

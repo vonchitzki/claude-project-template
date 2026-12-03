@@ -1,0 +1,31 @@
+name: kb-export
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install pyyaml
+
+      - name: Export every access group
+        run: python scripts/export.py --group all --out dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kb-export-${{ github.sha }}
+          path: dist/
+          retention-days: 30

@@ -1,0 +1,5 @@
+item_id,item,price,currency,unit,includes,valid_from,note
+BW-AIR8,Brightwater Air 8 heat pump,6900,GBP,unit,"Outdoor unit, hot water cylinder, controls",2026-12-01,
+BW-AIR12,Brightwater Air 12 heat pump,8400,GBP,unit,"Outdoor unit, hot water cylinder, controls",2026-12-01,
+INST-STD,Standard installation,2600,GBP,job,"Survey, fitting, commissioning, up to 3 radiator swaps",2026-12-01,Final amount is confirmed in writing after the home survey
+SERV-ANN,Annual service,165,GBP,visit,"Inspection, cleaning, settings check",2026-12-01,

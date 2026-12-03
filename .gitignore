@@ -1,20 +1,26 @@
-# Claude Code — personal and runtime files
-#
-# When you fill these files in with real personal content, add them
-# back to YOUR project's .gitignore:
-#
-#   CLAUDE.local.md
-#   .claude/settings.local.json
-#   .claude/memory/*
-#
-.claude/memory/*
-!.claude/memory/.gitkeep
+# Personal Claude Code files (templates: *.example.*)
+CLAUDE.local.md
+.claude/settings.local.json
 
-# OS
+# Secrets
+.env
+.env.*
+
+# Generated exports
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# OS / editor
 .DS_Store
 Thumbs.db
-
-# Editor
 .vscode/
 .idea/
 *.swp
+
+# Runtime state (never knowledge)
+_state/

@@ -1,0 +1,8 @@
+key,value,unit,access,note
+founded,2014,year,"public,team",Fictional company
+service_area,Westmere and Lowfield,region,"public,team",Fictional region
+survey_lead_time,10,working days,"public,team",From booking to survey visit
+install_duration,2-3,days,"public,team",Typical standard installation
+installation_warranty,2,years,"public,team",Workmanship warranty on top of the manufacturer warranty in catalog.csv
+quote_validity,30,days,"public,team",Written quote after survey
+target_gross_margin,32,percent,team,Internal only: never quote to customers

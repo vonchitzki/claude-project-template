@@ -1,0 +1,96 @@
+# Preset: what a customer-facing AI agent may say, plus the team's notes behind it.
+# scripts/apply_preset.py writes kb.yaml from this file. Presets add to the core contract;
+# they never rename or remove core types, statuses or groups.
+preset: sales-agent
+label: Customer-facing agent
+summary: What a customer-facing AI agent may say, plus the team's notes behind it
+contract_version: "1.0"
+
+narrowest_access: team
+data: true                      # data/*.csv holds exact facts: prices, catalog, facts
+policy:
+  drafts_in_collections: false
+  require_review_by: true
+  review_interval_days: 90
+groups:
+  public: {label: Customers}
+  team: {label: Team}
+
+collections:
+  - key: company
+    path: company
+    name: Company
+    description: "Who we are, why us, certifications, references without numbers. Not here: prices (data/), internal notes (internal)."
+    access: [public, team]
+  - key: products
+    path: products
+    name: Products
+    description: "One doc per product or service: what it is and is not, and for whom. Never prices: they live in data/prices.csv."
+    access: [public, team]
+  - key: sales
+    path: sales
+    name: Sales
+    description: "Answer cards (questions, objections), case studies and example conversations."
+    access: [public, team]
+    subfolders: [questions, objections, cases, style]
+  - key: delivery
+    path: delivery
+    name: Delivery
+    description: "What happens after the first meeting: steps, delivery, payment, support."
+    access: [public, team]
+  - key: terms
+    path: terms
+    name: Terms
+    description: "Warranties, complaints, subsidy and contract terms."
+    access: [public, team]
+  - key: internal
+    path: internal
+    name: Internal
+    description: "Margins, do-not-sell rules, internal know-how. Never visible to public."
+    access: [team]
+
+optional_collections:
+  - key: intro
+    path: intro
+    name: Intro
+    description: "Onboarding, glossary, who's who for new team members."
+    access: [team]
+
+types:
+  question:
+    use: Answer card for a customer question
+    chunk: card
+    target_tokens: [80, 250]
+    max_tokens: 250
+  objection:
+    use: Answer card for an objection
+    chunk: card
+    target_tokens: [80, 250]
+    max_tokens: 250
+  case:
+    use: Case study with numbers
+    chunk: whole_or_h2
+    whole_max_tokens: 600
+  style:
+    use: Example conversations (few-shot only, never facts)
+    chunk: style
+
+# Extra fields. values_from reads allowed values from a CSV column.
+fields:
+  products:
+    kind: list
+    values_from: data/catalog.csv#item_id
+    applies_to: all
+    use: Facet linking a doc to catalog items, so an agent can filter by product
+
+first_docs:
+  - "company: who you are, in 5 short sections"
+  - "products: one doc per product or service you sell most"
+  - "data/prices.csv: every price an agent may quote"
+  - "sales: the 5 questions customers ask most, as question cards"
+  - "sales: the 3 objections you hear most, as objection cards"
+  - "delivery: what happens after a customer says yes (procedure)"
+  - "terms: warranty and complaints"
+  - "sales: one case study with real numbers"
+  - "sales: one example conversation in your tone (style)"
+  - "internal: what the agent must never promise (decision)"

@@ -1,0 +1,21 @@
+contract_version: "1.0"
+workspace: acme-team
+name: Acme Example Ltd. (fictional)
+preset: team
+language: en
+narrowest_access: management
+maintainer: acme-alex
+data: true
+policy: {drafts_in_collections: false, require_review_by: true, review_interval_days: 180}
+groups:
+  public: {label: Public}
+  team: {label: Team}
+  management: {label: Management, narrower_than: team}
+owners:
+  - {email: alex@example.com, name: Alex Moore, github: acme-alex}
+  - {email: jana@example.com, name: Jana Rivers, github: acme-jana}
+collections:
+  - {key: intro, path: intro, name: Intro, description: "Onboarding, glossary, who's who", owner: alex@example.com, access: [team]}
+  - {key: people, path: people, name: People, description: "Roles, hiring, policies", owner: jana@example.com, access: [management]}
+optional_collections:
+  - {key: finance, path: finance, name: Finance, description: Invoicing, access: [management]}

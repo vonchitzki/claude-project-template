@@ -1,0 +1,75 @@
+# Preset: one person's private knowledge: life areas, ventures, reading, journal, meetings.
+# Use a private GitHub repository. Docs default to `private`.
+preset: personal
+label: Personal knowledge base
+summary: "One person's private knowledge: life areas, ventures, reading, journal, meetings"
+contract_version: "1.0"
+
+narrowest_access: private
+data: false
+policy:
+  drafts_in_collections: true
+  require_review_by: false
+  review_interval_days: 365
+groups:
+  public: {label: Public}
+  team: {label: Collaborators}
+  private: {label: Me}
+
+collections:
+  - key: life
+    path: life
+    name: Life
+    description: "Areas of life as subfolders (health, home, family...), each with a hand-written index note."
+    access: [private]
+  - key: ventures
+    path: ventures
+    name: Ventures
+    description: "One folder per venture, each with a venture main note (stage: proposed, active, parked, done, dropped, hobby)."
+    access: [private]
+  - key: library
+    path: library
+    name: Library
+    description: "Other people's thinking: book notes, highlights, frameworks. Embedded files in _attachments/."
+    access: [private]
+  - key: journal
+    path: journal
+    name: Journal
+    description: "Daily log notes, one file per day."
+    access: [private]
+  - key: meetings
+    path: meetings
+    name: Meetings
+    description: "Distilled meeting log notes by category; verbatim transcripts in each category's _raw/."
+    access: [private]
+
+optional_collections:
+  - {key: inbox-notes, path: inbox-notes, name: Inbox notes, description: "Quick notes not yet sorted.", access: [private]}
+  - {key: people, path: people, name: People, description: "Notes on people you work with: only what you wrote yourself.", access: [private]}
+
+types:
+  strategy:
+    use: A long-lived plan or thesis
+    chunk: h2
+    target_tokens: [200, 500]
+    split_at: h3
+  venture:
+    use: "A venture's main note"
+    chunk: index
+    fields:
+      stage: {values: [proposed, active, parked, done, dropped, hobby]}
+      next: {kind: string}
+
+fields: {}
+
+first_docs:
+  - "life: one index note per area of life you care about"
+  - "ventures: one venture note per thing you are building, with stage"
+  - "journal: today's log"
+  - "library: notes on the last book that changed your mind"
+  - "meetings: the last meeting that mattered, distilled (raw transcript in _raw/)"
+  - "strategy: your plan for this year in one page"
+  - "life: a procedure you repeat every month"
+  - "ventures: the decision you keep revisiting, written down once"
+  - "library: one framework you use, in your own words"
+  - "life: who to call for what (reference)"

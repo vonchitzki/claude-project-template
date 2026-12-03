@@ -1,0 +1,18 @@
+contract_version: "1.0"
+workspace: broken-co
+name: Broken Co
+preset: team
+language: en
+narrowest_access: team
+maintainer: broken-maint
+data: true
+policy: {drafts_in_collections: false, require_review_by: true, review_interval_days: 180}
+groups:
+  public: {label: Public}
+  team: {label: Team}
+owners:
+  - {email: ana@example.com, name: Ana, github: broken-ana}
+collections:
+  - {key: intro, path: intro, name: Intro, description: Intro, owner: ana@example.com, access: [team]}
+optional_collections:
+  - {key: finance, path: finance, name: Finance, description: Money, access: [team]}

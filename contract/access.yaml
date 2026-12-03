@@ -1,0 +1,18 @@
+# Access groups. Core groups have a fixed meaning and can only be relabelled.
+#
+# kb.yaml `groups` may relabel core groups and add custom groups between team and
+# private, each declared with `narrower_than: team` (e.g. management, partners).
+# Order, widest audience first: public, team, <custom groups in kb.yaml order>, private.
+#
+# GitHub cannot restrict access per file, so one repo = one narrowest access level
+# (kb.yaml `narrowest_access`). A team repo holds nothing private; a personal
+# knowledge base is a private GitHub repo whose docs default to private.
+contract_version: "1.0"
+
+core:
+  public: {who: "Anyone outside the workspace, including agents that answer them (customers, leads, readers)"}
+  team: {who: Members of the workspace}
+  private: {who: Only the named owners of the workspace}
+
+custom_groups:
+  must_declare: {narrower_than: team}
