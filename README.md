@@ -1,4 +1,8 @@
-# Knowledge base template
+# Yulius
+
+**Single source of truth and proof for your team and AI.** *Veni, Vidi, Verifi.*
+
+The knowledge base starter behind the future [Yulius.app](https://yulius.app).
 
 **A knowledge base your team, your customers' agents or just you and your AI share, that stays current.**
 
