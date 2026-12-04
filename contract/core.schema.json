@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/vonchitzki/claude-project-template/contract/core.schema.json",
+  "$id": "https://github.com/vonchitzki/Yulius/contract/core.schema.json",
   "title": "Knowledge base document frontmatter (core)",
   "description": "Core fields of every document in a collection or an _archive/ folder. Allowed values for type, status and access live in types.yaml, statuses.yaml, access.yaml and the active preset (never duplicated here). review_by is required when kb.yaml policy.require_review_by is true. Presets may add fields.",
   "x-contract-version": "1.0",
